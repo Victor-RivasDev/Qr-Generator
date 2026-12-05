@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Generador de Códigos QR</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="card">
+      <h1>Generador de QR</h1>
+      <p>
+        Pega una URL (sitio web, carpeta de Drive o PDF) y descarga el código.
+      </p>
+
+      <form id="qr-form">
+        <label for="url-input">Enlace (URL)</label>
+        <input
+          id="url-input"
+          type="url"
+          placeholder="https://drive.google.com/drive/folders/..."
+          required
+        />
+
+        <label for="filename-input">Nombre del archivo</label>
+        <input id="filename-input" type="text" value="codigo-qr" required />
+
+        <button type="submit" id="submit-btn">Generar QR</button>
+      </form>
+
+      <p id="status-msg" role="status"></p>
+
+      <div class="preview">
+        <img id="qr-preview" alt="Vista previa del código QR" hidden />
+        <a
+          id="download-btn"
+          class="btn-download"
+          download="codigo-qr.png"
+          hidden
+        >
+          Descargar PNG
+        </a>
+      </div>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
